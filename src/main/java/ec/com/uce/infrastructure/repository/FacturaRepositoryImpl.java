@@ -10,7 +10,7 @@ import jakarta.transaction.Transactional;
 public class FacturaRepositoryImpl implements PanacheRepositoryBase<Factura, Integer> {
 
     public Factura buscarPorNumero(String numero) {
-        return null;
+        return find("numero", numero).firstResult();
     }
 
 }
