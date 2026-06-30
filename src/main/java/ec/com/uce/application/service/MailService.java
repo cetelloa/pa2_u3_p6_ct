@@ -1,5 +1,6 @@
 package ec.com.uce.application.service;
 
+import ec.com.uce.application.service.interceptor.TiempoGuardar;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.infrastructure.repository.MailRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -13,7 +14,11 @@ public class MailService {
     @Inject
     private MailRepositoryImpl mailRepositoryImpl;
 
+    @TiempoGuardar
     public void guardarMail(Mail mail) {
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("Nombre del hilo MailService: " + nombreHilo);
+        System.out.println("ID: " + Thread.currentThread().threadId());
         this.mailRepositoryImpl.persist(mail);
     }
 
