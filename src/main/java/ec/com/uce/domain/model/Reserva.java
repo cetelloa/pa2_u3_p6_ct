@@ -1,5 +1,18 @@
 package ec.com.uce.domain.model;
 
+import java.time.LocalDate;
+
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
 @Getter
 @Setter
 @Entity
@@ -11,11 +24,12 @@ public class Reserva extends PanacheEntityBase {
     @Id
     @Column(name = "rese_id")
     private Integer id;
-    @Colum(name = "rese_codigo")
+    @Column(name = "rese_codigo")
     private String codigo;
     @Column(name = "rese_fecha_reserva")
     private LocalDate fechaReserva;
     @Column(name = "estado")
     private String estado;
 
+    
 }

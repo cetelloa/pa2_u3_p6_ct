@@ -26,22 +26,16 @@ public class Mail extends PanacheEntityBase {
     @Column(name = "mail_id")
     private Integer id;
 
-    @Column(name = "mail_remitente")
-    private String remitente;
-
     @Column(name = "mail_destinatario")
     private String destinatario;
 
     @Column(name = "mail_asunto")
     private String asunto;
 
-    @Column(name = "mail_mensaje", length = 1000)
-    private String mensaje;
-
     @Column(name = "mail_fecha_envio")
     private LocalDate fechaEnvio;
 
-    @Column(name = "mail_leido")
-    private Boolean leido;
 
+    
+    
 }

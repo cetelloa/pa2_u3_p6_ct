@@ -13,4 +13,5 @@ public class MailRepositoryImpl implements PanacheRepositoryBase<Mail, Integer> 
         return find("asunto", asunto).firstResult();
     }
 
+    
 }
