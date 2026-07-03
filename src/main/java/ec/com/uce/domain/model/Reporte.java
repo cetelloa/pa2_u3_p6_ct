@@ -8,6 +8,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -43,5 +45,9 @@ public class Reporte extends PanacheEntityBase {
 
 	@Column(name = "reporte_total_registros")
 	private Integer totalRegistros;
+
+	@ManyToOne(optional = false)
+	@JoinColumn(name = "fact_id", nullable = false)
+	private Factura factura;
 
 }
