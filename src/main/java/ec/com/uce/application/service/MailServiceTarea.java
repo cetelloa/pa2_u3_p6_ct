@@ -1,8 +1,11 @@
 package ec.com.uce.application.service;
 
 import ec.com.uce.domain.model.Mail;
+import jakarta.enterprise.context.Dependent;
 import jakarta.inject.Inject;
-
+import lombok.Setter;
+@Dependent
+@Setter
 public class MailServiceTarea implements Runnable {
 
     @Inject
@@ -10,16 +13,12 @@ public class MailServiceTarea implements Runnable {
 
     private Mail mail;
 
-    public MailServiceTarea(Mail mail, MailService mailService) {
-        this.mail = mail;
-        this.mailService = mailService;
-    }
 
-    
     @Override
     public void run() {
         System.out.println("Nombre del hilo MailServiceTarea: " + Thread.currentThread().getName());
         this.mailService.guardarMail(mail);
+        System.out.println("Termino el hilo ");
     }
 
 }

@@ -1,8 +1,10 @@
 package ec.com.uce.application.service;
 
 import java.time.LocalDate;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import ec.com.uce.application.service.interceptor.TiempoGuardar;
 import ec.com.uce.domain.model.Factura;
@@ -19,13 +21,13 @@ public class FacturaServiceParalelo {
     private FacturaRepositoryImpl facturaRepositoryImpl;
 
     @Inject
-    private ReporteService reporteService;
+    private ReporteServiceTarea reporteServiceTarea;
 
     @Inject
-    private MailService mailService;
+    private MailServiceTarea mailServiceTarea;
 
     @TiempoGuardar
-    public void guardar(Factura factura) {
+    public void guardar(Factura factura) throws InterruptedException, ExecutionException {
 
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre del hilo FacturaService: " + nombreHilo);
@@ -34,7 +36,6 @@ public class FacturaServiceParalelo {
 
         ExecutorService executorService = Executors.newFixedThreadPool(2);
 
-    
         Reporte reporte = new Reporte();
         reporte.setTitulo("Area de Reportes");
         reporte.setDescripcion("Reporte de Factura");
@@ -43,27 +44,27 @@ public class FacturaServiceParalelo {
         reporte.setTipo("Factura Prueba");
         reporte.setFactura(factura);
 
-        ReporteServiceTarea reporteServiceTarea = new ReporteServiceTarea(reporte, this.reporteService);
-        executorService.submit(reporteServiceTarea);
-        
+        this.reporteServiceTarea.setReporte(reporte);
+        // ReporteServiceTarea reporteServiceTarea = new ReporteServiceTarea(reporte);
+
+        Future<?> futureReporte = executorService.submit(reporteServiceTarea);
 
         Mail mail = new Mail();
         mail.setAsunto("Reporte Generado");
-        mail.setDestinatario("cetelloa3@uce.edu.ec");
+        mail.setDestinatario("cetelloa:3@uce.edu.ec");
         mail.setMensaje("Generacion del reporte de factura");
         mail.setFactura(factura);
-        MailServiceTarea mailServiceTarea = new MailServiceTarea(mail, this.mailService);
-        executorService.submit(mailServiceTarea);
+
+        this.mailServiceTarea.setMail(mail);
+
+        Future<?> futureMail = executorService.submit(mailServiceTarea);
+
+        futureReporte.get();
+
+        futureMail.get();
 
         // Cerrar el ExecutorService después de enviar las tareas
         executorService.shutdown();
-        try{
-            Thread.sleep(200000);
-
-        }catch (Exception e){
-            
-        }
-
 
     }
 }
