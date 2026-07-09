@@ -1,6 +1,5 @@
 package ec.com.uce.application.service;
 
-import java.time.LocalDate;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -39,9 +38,6 @@ public class FacturaServiceParalelo {
         Reporte reporte = new Reporte();
         reporte.setTitulo("Area de Reportes");
         reporte.setDescripcion("Reporte de Factura");
-        reporte.setFechaGeneracion(LocalDate.now());
-        reporte.setEstado("Pendiente");
-        reporte.setTipo("Factura Prueba");
         reporte.setFactura(factura);
 
         this.reporteServiceTarea.setReporte(reporte);

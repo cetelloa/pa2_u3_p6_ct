@@ -1,6 +1,5 @@
 package ec.com.uce.application.service;
 
-import java.time.LocalDate;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
@@ -37,9 +36,6 @@ public class FacturaServiceCompleteFuture {
         Reporte reporte = new Reporte();
         reporte.setTitulo("Area de Reportes");
         reporte.setDescripcion("Reporte de Factura");
-        reporte.setFechaGeneracion(LocalDate.now());
-        reporte.setEstado("Pendiente");
-        reporte.setTipo("Factura Prueba");
         reporte.setFactura(factura);
         CompletableFuture<Void> completableReporte = CompletableFuture
                 .runAsync(() -> this.reporteService.guardarReporte(reporte));

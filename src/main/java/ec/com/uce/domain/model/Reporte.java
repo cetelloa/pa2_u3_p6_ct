@@ -1,7 +1,5 @@
 package ec.com.uce.domain.model;
 
-import java.time.LocalDate;
-
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,18 +31,6 @@ public class Reporte extends PanacheEntityBase {
 
 	@Column(name = "reporte_descripcion", length = 1000)
 	private String descripcion;
-
-	@Column(name = "reporte_fecha_generacion")
-	private LocalDate fechaGeneracion;
-
-	@Column(name = "reporte_tipo")
-	private String tipo;
-
-	@Column(name = "reporte_estado")
-	private String estado;
-
-	@Column(name = "reporte_total_registros")
-	private Integer totalRegistros;
 
 	@ManyToOne(optional = false)
 	@JoinColumn(name = "fact_id", nullable = false)
