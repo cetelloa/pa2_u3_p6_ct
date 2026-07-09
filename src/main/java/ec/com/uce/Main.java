@@ -24,12 +24,20 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
+            // Crear estudiante
             Estudiante estu = new Estudiante();
-            estu.setNombre("Carlos Esteban");
-            estu.setApellido("Tello Alvarez");
-            estu.setCorreo("cetelloa@uce.edu.ec");
-
+            estu.setNombre("Esteban");
+            estu.setApellido("Alvarez");
+            estu.setCorreo("theCarlox@uce.edu.ec");
             this.estudianteService.crearEstudiante(estu);
+
+            // // Eliminar estudiante
+            // this.estudianteService.eliminarEstudiante(9);
+
+            // // Actualizar estudiante
+            // Estudiante estu2 = this.estudianteService.buscarEstudiante(10);
+            // estu2.setNombre("Nuevo_Nombre");
+            // this.estudianteService.actualizarEstudiante(estu2);
 
             return 0;
         }

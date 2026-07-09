@@ -12,15 +12,17 @@ import jakarta.interceptor.Interceptor;
 import jakarta.interceptor.InvocationContext;
 
 @Interceptor
-@MedirTiempo
-@Priority(Interceptor.Priority.APPLICATION)
-public class MedirTiempoInterceptor {
+@Auditar
+@Priority(0)
+public class AuditarInterceptor {
 
     @Inject
     private AuditoriaService auditoriaService;
 
     @AroundInvoke
-    public Object medirTiempoGuardar(InvocationContext context) throws Exception {
+    public Object auditarInteceptor(InvocationContext context) throws Exception {
+
+        System.out.println("AuditarInterceptor se creo");
 
         long inicio = System.currentTimeMillis();
 
@@ -43,7 +45,7 @@ public class MedirTiempoInterceptor {
         auditoria.setFechaHoraEjecucion(LocalDateTime.now());
         auditoria.setTiempoEjecucionMs(tiempoTotal);
 
-        auditoriaService.insertarAuditoria(auditoria);
+        this.auditoriaService.insertarAuditoria(auditoria);
 
         return result;
     }
