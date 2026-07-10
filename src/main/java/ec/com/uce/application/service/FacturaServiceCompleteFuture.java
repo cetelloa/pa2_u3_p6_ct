@@ -3,7 +3,7 @@ package ec.com.uce.application.service;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
-import ec.com.uce.application.service.interceptor.TiempoGuardar;
+import ec.com.uce.application.service.interceptor.AuditoriaProducto;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
@@ -23,7 +23,7 @@ public class FacturaServiceCompleteFuture {
     @Inject
     private MailService mailService;
 
-    @TiempoGuardar
+    @AuditoriaProducto
     public void guardar(Factura factura) throws InterruptedException, ExecutionException {
 
         String nombreHilo = Thread.currentThread().getName();

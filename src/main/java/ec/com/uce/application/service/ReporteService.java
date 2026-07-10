@@ -2,7 +2,7 @@ package ec.com.uce.application.service;
 
 import java.util.List;
 
-import ec.com.uce.application.service.interceptor.TiempoGuardar;
+import ec.com.uce.application.service.interceptor.AuditoriaProducto;
 import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infrastructure.repository.ReporteRepositoryImpl;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -16,7 +16,7 @@ public class ReporteService {
     @Inject
     private ReporteRepositoryImpl reporteRepositoryImpl;
 
-    @TiempoGuardar
+    @AuditoriaProducto
     public void guardarReporte(Reporte reporte) {
         String nombreHilo = Thread.currentThread().getName();
         System.out.println("Nombre del hilo ReporteService: " + nombreHilo);
@@ -31,7 +31,7 @@ public class ReporteService {
 
     }
 
-    @TiempoGuardar
+    @AuditoriaProducto
     public void guardarListaReportes(List<Reporte> lista) {
         for (Reporte repo : lista) {
             this.reporteRepositoryImpl.persist(repo);

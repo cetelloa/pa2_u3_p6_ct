@@ -4,8 +4,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.com.uce.application.service.ProductoService;
 import ec.com.uce.application.service.ReporteService;
 import ec.com.uce.domain.model.Factura;
+import ec.com.uce.domain.model.Producto;
 import ec.com.uce.domain.model.Reporte;
 import ec.com.uce.infrastructure.repository.FacturaRepositoryImpl;
 import io.quarkus.runtime.Quarkus;
@@ -26,32 +28,25 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ReporteService reporteService;
-
-        @Inject
-        private FacturaRepositoryImpl facturaRepositoryImpl;
-
+        private ProductoService productoService;
+        
         @Override
         @Transactional
         public int run(String... args) throws Exception {
 
-            Factura factura = new Factura();
-            factura.setFecha(LocalDate.now());
-            factura.setNumero("F-001");
-            factura.setRuc("9999999999001");
-            this.facturaRepositoryImpl.persist(factura);
+            List<Producto> productos = new ArrayList<>();
 
-            List<Reporte> lista = new ArrayList<>();
-
-            for (int i = 0; i < 10; i++) {
-                Reporte reporte = new Reporte();
-                reporte.setTitulo("Reporte " + i + 1);
-                reporte.setDescripcion("Reporte de prueba " + i + 1);
-                reporte.setFactura(factura);
-                lista.add(reporte);
+            for(int i = 1; i <= 500; i++) {
+                Producto producto = new Producto();
+                producto.setNombre("Producto " + i);
+                producto.setPrecio(10.0 * i);
+                producto.setDescripcion("Producto insertado # "+ i);
+                producto.setStock(100 * i);
+                productos.add(producto);
             }
 
-            this.reporteService.guardarListaReportes(lista);
+            this.productoService.guardarListaProductos(productos);
+            
 
             return 0;
         }

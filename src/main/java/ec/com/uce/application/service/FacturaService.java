@@ -2,7 +2,7 @@ package ec.com.uce.application.service;
 
 import java.time.LocalDate;
 
-import ec.com.uce.application.service.interceptor.TiempoGuardar;
+import ec.com.uce.application.service.interceptor.AuditoriaProducto;
 import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Mail;
 import ec.com.uce.domain.model.Reporte;
@@ -25,7 +25,7 @@ public class FacturaService {
     @Inject
     private MailService mailService;
 
-    @TiempoGuardar
+    @AuditoriaProducto
     public void guardarFactura(Factura factura) {
     // factura.persist();
     String nombreHilo = Thread.currentThread().getName();
