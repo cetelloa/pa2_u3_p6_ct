@@ -1,20 +1,14 @@
 package ec.com.uce;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import ec.com.uce.application.service.ProductoService;
-import ec.com.uce.application.service.ReporteService;
-import ec.com.uce.domain.model.Factura;
 import ec.com.uce.domain.model.Producto;
-import ec.com.uce.domain.model.Reporte;
-import ec.com.uce.infrastructure.repository.FacturaRepositoryImpl;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-import jakarta.transaction.Transactional;
 
 @QuarkusMain
 public class Main {
@@ -29,25 +23,27 @@ public class Main {
 
         @Inject
         private ProductoService productoService;
-        
+
         @Override
-        @Transactional
         public int run(String... args) throws Exception {
 
             List<Producto> productos = new ArrayList<>();
 
-            for(int i = 1; i <= 500; i++) {
+            for (int i = 1; i <= 100000; i++) {
                 Producto producto = new Producto();
-                producto.setNombre("Producto " + i);
+                producto.setNombre("Se me acabaron las ideas ## " + i);
                 producto.setPrecio(10.0 * i);
-                producto.setDescripcion("Producto insertado # "+ i);
+                producto.setDescripcion("Bebida hidratantate  " + i);
                 producto.setStock(100 * i);
                 productos.add(producto);
             }
 
-            this.productoService.guardarListaProductos(productos);
-            
+            // this.productoService.guardarListaProductos(productos);
 
+            System.out.println("Guardando productos en paralelo...");
+            System.out.println("#####################################################");
+
+            this.productoService.guardarListaProductosParalelo(productos);
             return 0;
         }
     }
