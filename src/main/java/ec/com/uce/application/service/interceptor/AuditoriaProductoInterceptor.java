@@ -27,9 +27,10 @@ public class AuditoriaProductoInterceptor {
         long fin = System.currentTimeMillis();
 
         long tiempoTotal = fin - inicio;
+
+        System.out.println("Tiempo de ejecución: " + (tiempoTotal/1000) + " s");
         String nombreMetodo = context.getMethod().getName();
         LocalDateTime fechaHora = LocalDateTime.now();
-
         // Insert auditoria en base
 
         Auditoria audi = new Auditoria();

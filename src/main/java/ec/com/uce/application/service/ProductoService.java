@@ -17,11 +17,6 @@ public class ProductoService {
     @AuditoriaProducto
     public void guardarListaProductos(List<Producto> lista) {
         for (Producto prod : lista) {
-            // try {
-            // Thread.sleep(3000);
-            // } catch (Exception e) {
-
-            // }
             this.productoRepositoryImpl.persist(prod);
         }
 
@@ -30,12 +25,6 @@ public class ProductoService {
     @AuditoriaProducto
     public void guardarListaProductosParalelo(List<Producto> lista) {
         lista.parallelStream().forEach(produc -> {
-            // Logica que se aplica a cada elemento de la lista
-            // try {
-            // Thread.sleep(3000);
-            // } catch (Exception e) {
-
-            // }
             this.productoRepositoryImpl.persist(produc);
         });
 

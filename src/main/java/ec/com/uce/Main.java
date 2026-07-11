@@ -29,7 +29,7 @@ public class Main {
 
             List<Producto> productos = new ArrayList<>();
 
-            for (int i = 1; i <= 100000; i++) {
+            for (int i = 1; i <= 500000; i++) {
                 Producto producto = new Producto();
                 producto.setNombre("Se me acabaron las ideas ## " + i);
                 producto.setPrecio(10.0 * i);
@@ -38,6 +38,9 @@ public class Main {
                 productos.add(producto);
             }
 
+            // System.out.println("Guardando productos en paralelo...");
+            // System.out.println("#####################################################");
+            
             // this.productoService.guardarListaProductos(productos);
 
             System.out.println("Guardando productos en paralelo...");
